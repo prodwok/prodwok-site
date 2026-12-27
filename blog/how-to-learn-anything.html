@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Learn Anything: Read First, Watch Second, Then Do — prodwok Blog</title>
+    <meta
+      name="description"
+      content="Read the documentation first, watch a video second, then do. A simple six-step way to learn any skill, with examples from Python and guitar."
+    />
+    <meta name="author" content="Shayan Saha" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.prodwok.com/blog/how-to-learn-anything.html" />
+
+    <!-- Link preview cards. The image address must be a full URL -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="prodwok" />
+    <meta property="og:url" content="https://www.prodwok.com/blog/how-to-learn-anything.html" />
+    <meta property="og:title" content="How to Learn Anything: Read First, Watch Second, Then Do" />
+    <meta property="og:description" content="Read the documentation first, watch a video second, then do. A simple six-step way to learn any skill, with examples from Python and guitar." />
+    <meta property="og:image" content="https://www.prodwok.com/assets/images/blog/learn-share.jpg" />
+    <meta property="og:image:width" content="960" />
+    <meta property="og:image:height" content="504" />
+    <meta property="og:image:alt" content="Dozens of open books laid side by side" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to Learn Anything: Read First, Watch Second, Then Do" />
+    <meta name="twitter:description" content="Read the documentation first, watch a video second, then do. A simple six-step way to learn any skill, with examples from Python and guitar." />
+    <meta name="twitter:image" content="https://www.prodwok.com/assets/images/blog/learn-share.jpg" />
+    <meta name="twitter:image:alt" content="Dozens of open books laid side by side" />
+
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href="../assets/images/logo.png" />
+    <link rel="apple-touch-icon" href="../assets/images/logo.png" />
+
+    <!-- Prevent theme flash before CSS paints -->
+    <script>
+      (function () {
+        var t = localStorage.getItem('prodwok-website-theme') || 'system';
+        var d = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (d) document.documentElement.classList.add('dark');
+      })();
+    </script>
+
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <style>
+      .blog-main { padding: 3.5rem 0 4.5rem; }
+      .blog-head { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+      .blog-head h1 { font-size: clamp(1.85rem, 4.4vw, 3rem); font-weight: 700; letter-spacing: -0.035em; text-wrap: balance; }
+      .post-meta { font-size: 0.78rem; color: hsl(var(--muted-foreground)); }
+      .post-cta { padding-top: 1.25rem; border-top: 1px solid hsl(var(--border)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+
+      .learn { max-width: calc(960px + 3rem); display: flex; flex-direction: column; gap: 2.25rem; }
+      .learn img { display: block; width: 100%; height: auto; border-radius: 0.9rem; }
+      .learn h2 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); font-weight: 650; letter-spacing: -0.025em; text-wrap: balance; }
+      .learn h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.015em; }
+      .prose p { text-wrap: pretty; }
+      .prose { display: flex; flex-direction: column; gap: 1rem; max-width: 42rem; }
+      .prose p, .prose li, .week li { font-size: 1rem; line-height: 1.7; color: hsl(var(--muted-foreground)); }
+      .prose ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
+      .learn strong { color: hsl(var(--foreground)); font-weight: 600; }
+      .prose p a { color: hsl(var(--foreground)); text-decoration: underline; text-underline-offset: 3px; }
+
+      .row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.75rem; align-items: center; padding: 1.5rem 0; }
+      .row.flip { grid-template-columns: 1fr 1.15fr; }
+      .row.flip img { order: -1; }
+      .row img { height: 100%; max-height: 34rem; object-fit: cover; }
+      .full { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 1.5rem 0; }
+      .split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.75rem; align-items: start; }
+
+      .example { background: hsl(var(--secondary)); border-radius: 0.75rem; padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+
+      .timer { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
+      .timer dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 0.35rem; font-size: 0.95rem; }
+      .timer dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+      .week { list-style: none; margin: 0; padding: 0; width: 100%; }
+      .week li { display: grid; grid-template-columns: 5rem 1fr; padding: 0.7rem 0; border-top: 1px solid hsl(var(--border)); }
+      .shot { border: 1px solid hsl(var(--border)); }
+      .learn .only-dark, .dark .learn .only-light { display: none; }
+      .dark .learn .only-dark { display: block; }
+
+      @media (max-width: 767px) {
+        .blog-main { padding: 2.25rem 0 3rem; }
+        .row, .row.flip, .split { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+        .row img { order: -1; height: auto; aspect-ratio: 16 / 10; }
+        .timer { padding: 1.15rem; }
+      }
+    </style>
+    <link rel="stylesheet" href="../assets/css/newyear.css" />
+  </head>
+  <body>
+    <a class="sr-only" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="../index.html" class="brand-link" aria-label="prodwok home">
+          <img src="../assets/images/logo-mark.webp" alt="prodwok icon" width="28" height="28" class="brand-mark" decoding="async" />
+          <img src="../assets/images/wordmark.webp" alt="prodwok" width="76" height="18" class="brand-wordmark" decoding="async" />
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="../index.html#workspace">Workspace</a>
+          <a href="../index.html#tools">Tools</a>
+          <a href="../index.html#download">Download</a>
+          <a href="../index.html#help">Help</a>
+          <a href="../index.html#support">Donate</a>
+          <a href="../blog.html">Blog</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="social-links header-social">
+            <a href="https://instagram.com/getprodwok" target="_blank" rel="noopener noreferrer" aria-label="prodwok on Instagram (@getprodwok)" title="Instagram @getprodwok"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg></a>
+            <a href="https://youtube.com/@prodwok" target="_blank" rel="noopener noreferrer" aria-label="prodwok on YouTube (@prodwok)" title="YouTube @prodwok"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" /></svg></a>
+            <a href="https://x.com/getprodwok" target="_blank" rel="noopener noreferrer" aria-label="prodwok on X (@getprodwok)" title="X @getprodwok"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg></a>
+            <a href="https://www.threads.com/@getprodwok" target="_blank" rel="noopener noreferrer" aria-label="prodwok on Threads (@getprodwok)" title="Threads @getprodwok"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z" /></svg></a>
+          </div>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            class="btn btn-outline btn-icon"
+            aria-label="Switch color theme"
+            title="Switch color theme"
+          >
+            <svg class="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+            <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+          </button>
+
+          <a href="../index.html#download" class="btn btn-primary">Download</a>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="btn btn-outline btn-icon mobile-toggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="mobile-menu" hidden>
+        <a href="../index.html">Home</a>
+        <a href="../index.html#workspace">Workspace</a>
+        <a href="../index.html#tools">Tools</a>
+        <a href="../index.html#download">Download</a>
+        <a href="../index.html#faq">FAQ</a>
+        <a href="../index.html#help">Help</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../index.html#support">Donate</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <div class="social-links menu-social">
+          <a href="https://instagram.com/getprodwok" target="_blank" rel="noopener noreferrer" aria-label="prodwok on Instagram (@getprodwok)" title="Instagram @getprodwok"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg></a>
+          <a href="https://youtube.com/@prodwok" target="_blank" rel="noopener noreferrer" aria-label="prodwok on YouTube (@prodwok)" title="YouTube @prodwok"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" /></svg></a>
+          <a href="https://x.com/getprodwok" target="_blank" rel="noopener noreferrer" aria-label="prodwok on X (@getprodwok)" title="X @getprodwok"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg></a>
+          <a href="https://www.threads.com/@getprodwok" target="_blank" rel="noopener noreferrer" aria-label="prodwok on Threads (@getprodwok)" title="Threads @getprodwok"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z" /></svg></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="blog-main">
+      <div class="container learn">
+        <div class="blog-head">
+          <a href="../blog.html" class="badge">&larr; All articles</a>
+          <h1>How to Learn Anything:<br />Read First, Watch Second, Then Do</h1>
+          <p class="post-meta">December 27, 2026 · 5 min read · by Shayan Saha</p>
+        </div>
+
+        <img class="wide" src="../assets/images/blog/learn-books.webp" alt="Dozens of open books laid side by side" width="960" height="400" decoding="async" />
+
+        <div class="prose">
+          <p>
+            Most of us start learning something new by pressing play. Two hours of video later it all felt clear.
+            Then we open a blank page and nothing comes out.
+          </p>
+          <p>
+            The hack is to change the order. <strong>Read the documentation first, watch a video second, and spend
+            at least half your time doing.</strong> The documentation gives you a map. The video shows you the movement.
+            Doing is what makes it yours.
+          </p>
+          <p>
+            Two examples run through this article: learning Python, which happens mostly in your head, and learning
+            guitar, which happens mostly in your hands. The same six steps work for both.
+          </p>
+        </div>
+
+        <section class="row" id="aim">
+          <div class="prose">
+            <h2>Aim: pick something small enough to finish</h2>
+            <p>
+              "Learn guitar" has no finish line, so you never know what to do next. Swap the subject for one small
+              result you could show somebody two weeks from now. That result decides what you need to read. Even
+              better, it decides what you can skip.
+            </p>
+            <p>
+              Write it as a sentence: <strong>"In two weeks I can ___ without help."</strong> If you can't picture
+              yourself doing it, it is still too big. Cut it in half.
+            </p>
+            <div class="example">
+              <p><strong>Python:</strong> In two weeks I can write a script that renames every file in a folder.</p>
+              <p><strong>Guitar:</strong> In two weeks I can play one three-chord song from start to finish.</p>
+            </div>
+          </div>
+          <img src="../assets/images/blog/learn-path.webp" alt="A person on a mountain path, walking toward a distant peak" width="960" height="720" loading="lazy" decoding="async" />
+        </section>
+
+        <section class="row flip" id="read">
+          <div class="prose">
+            <h2>Read: the documentation comes first</h2>
+            <p>
+              Documentation is whatever the people who know the subject wrote to explain it: official docs, a user
+              manual, a textbook chapter, a grammar guide. Don't read it like a novel. Give it 20 minutes and look
+              for three things.
+            </p>
+            <ul>
+              <li><strong>The words.</strong> Note the five to ten terms that keep coming back.</li>
+              <li><strong>The shape.</strong> Read the headings. What are the main parts?</li>
+              <li><strong>The first example.</strong> Find the smallest thing that works.</li>
+            </ul>
+            <p>
+              You aren't trying to memorize anything yet. You want to know what exists, so you know where to look
+              later. It also makes the next step easier, because a video is much simpler to follow once you know
+              the words.
+            </p>
+            <div class="example">
+              <p><strong>Python:</strong> Open the <a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">official tutorial</a>. Read the introduction to numbers, text and lists, and type out the examples. Leave classes for later.</p>
+              <p><strong>Guitar:</strong> Learn to read a chord diagram and tab from the opening pages of a beginner's book. Then look up G, C and D.</p>
+            </div>
+          </div>
+          <img src="../assets/images/blog/learn-docs.webp" alt="An open reference book and a notebook with a pen, in front of a bookshelf" width="960" height="720" loading="lazy" decoding="async" />
+        </section>
+
+        <section class="row" id="watch">
+          <div class="prose">
+            <h2>Watch: one video, with one question</h2>
+            <p>
+              Some things are hard to put into words: rhythm, an accent, the angle of a hand, the way an expert moves
+              around a screen. That is what video is for.
+            </p>
+            <p>
+              Pick <strong>one video, not a playlist</strong>, about the thing you just read. Before you press play,
+              write down one question you want it to answer. Pause after each step and do it yourself. Stop when you
+              have your answer.
+            </p>
+            <p>
+              Watching a skilled person feels like learning, so be careful with that feeling. In a
+              <a href="https://doi.org/10.1073/pnas.1821936116" target="_blank" rel="noopener noreferrer">2019 study of college students</a>,
+              those in active classes learned more than those in lectures, yet felt they had learned less.
+            </p>
+            <div class="example">
+              <p><strong>Python:</strong> Watch someone build a small script. Your question: "What do they do when they hit an error?"</p>
+              <p><strong>Guitar:</strong> Watch a G to C chord change. Your question: "Which finger moves first?" With physical skills, keep the reading short and get here sooner.</p>
+            </div>
+          </div>
+          <img src="../assets/images/blog/learn-video.webp" alt="Headphones resting on an open laptop" width="960" height="720" loading="lazy" decoding="async" />
+        </section>
+
+        <section class="full">
+          <div class="prose">
+            <h2>Documentation or video? A quick rule</h2>
+            <p>
+              Once you get going, you will switch between the two all the time. Ask yourself whether you need
+              to <strong>look something up</strong>, or to <strong>see or hear it done</strong>.
+            </p>
+            <ul>
+              <li><strong>You forgot the order of a formula's inputs.</strong> Open the documentation. It is searchable, so it takes seconds.</li>
+              <li><strong>Your chord buzzes and you don't know why.</strong> Open a video. You need to see where the fingers go.</li>
+              <li><strong>You want to know what a tool can do before you choose it.</strong> Open the documentation. The contents page shows you in about a minute.</li>
+              <li><strong>You can read a foreign word but can't say it.</strong> Open a video. You need to hear it.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="do" class="full">
+          <img class="wide" src="../assets/images/blog/learn-practice.webp" alt="Hands forming a chord on an acoustic guitar" width="960" height="430" loading="lazy" decoding="async" />
+          <div class="split">
+            <div class="prose">
+              <h2>Do: half your time belongs here</h2>
+              <p>
+                Close the documentation and the video, and make the smallest version of your result. Go in three
+                passes: <strong>copy it once, change one thing, then rebuild it from a blank page.</strong> The third
+                pass is where you find out what you really know.
+              </p>
+              <p>
+                You will get stuck, and that is useful. Being stuck tells you exactly what to look up. Try for 15
+                minutes on your own. Then go back to the documentation with one specific question, get the answer, and
+                come straight back.
+              </p>
+              <div class="example">
+                <p><strong>Python:</strong> Print the name of every file in a folder. Then rename one. Then rename them all. You can warm up in our free <a href="https://prodwok-learning-lab.vercel.app/prodwok-python-lab/index.html" target="_blank" rel="noopener noreferrer">Python lab</a>.</p>
+                <p><strong>Guitar:</strong> Change between two chords for a minute, slowly. Then add the third. Then play along with the song.</p>
+              </div>
+            </div>
+            <div class="card timer">
+              <h3>If you have one hour</h3>
+              <dl>
+                <dt>Read</dt><dd>12 min</dd>
+                <dt>Watch</dt><dd>9 min</dd>
+                <dt>Do</dt><dd>30 min</dd>
+                <dt>Recall</dt><dd>9 min</dd>
+              </dl>
+              <p class="post-meta">A starting point, not a rule. If you need more reading, take it from watching.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="row flip" id="recall">
+          <div class="prose">
+            <h2>Recall: close everything and write</h2>
+            <p>
+              Rereading feels productive because the page looks familiar. Familiar isn't the same as known. Instead,
+              close everything, <strong>write down what you remember</strong>, and only then check what you missed.
+            </p>
+            <p>
+              In a <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener noreferrer">2006 experiment</a>,
+              students who tested themselves remembered far more a week later than students who read the text again.
+              The rereaders were the more confident group.
+            </p>
+            <p>
+              Then spread it out. <a href="https://doi.org/10.1037/0033-2909.132.3.354" target="_blank" rel="noopener noreferrer">Several short reviews</a>
+              on different days beat one long session. A simple schedule is the next day, then after three days, a week,
+              two weeks and a month.
+            </p>
+            <div class="example">
+              <p><strong>Python:</strong> Write a loop over a list from memory. Run it. Did it work the first time?</p>
+              <p><strong>Guitar:</strong> Play the three chords without the diagram. Then name each one.</p>
+            </div>
+          </div>
+          <img src="../assets/images/blog/learn-recall.webp" alt="Hands writing in a notebook beside a cup of coffee" width="960" height="720" loading="lazy" decoding="async" />
+        </section>
+
+        <section class="row" id="explain">
+          <div class="prose">
+            <h2>Explain: find the gap by teaching it</h2>
+            <p>
+              Explain what you learned in plain words to a friend, a colleague or an empty chair. Leave out the jargon.
+              The moment you hesitate, or hear yourself say "it just works", <strong>you have found the gap.</strong>
+            </p>
+            <p>
+              Go back to the documentation for that gap only. Then choose the next small result and go round again.
+              Learning is a loop, not a ladder, so you can step back in wherever you need to.
+            </p>
+            <div class="example">
+              <p><strong>Python:</strong> Explain a loop to someone who has never coded.</p>
+              <p><strong>Guitar:</strong> Show someone how to hold a G chord and what makes it buzz.</p>
+            </div>
+          </div>
+          <img src="../assets/images/blog/learn-explain.webp" alt="A hand drawing a flow diagram on a whiteboard" width="960" height="720" loading="lazy" decoding="async" />
+        </section>
+
+        <section id="week" class="full">
+          <div class="prose">
+            <h2>Your first week</h2>
+            <p>Half an hour a day is enough to go round the loop once.</p>
+          </div>
+          <ol class="week" id="week-list">
+            <li><strong>Day 1</strong> Write your goal. Read the documentation for 20 minutes.</li>
+            <li><strong>Day 2</strong> Write what you remember. Watch one video with one question.</li>
+            <li><strong>Day 3</strong> Copy the smallest version. Change one thing.</li>
+            <li><strong>Day 4</strong> Look up only what blocked you. Keep building.</li>
+            <li><strong>Day 5</strong> Rebuild it from a blank page.</li>
+            <li><strong>Day 6</strong> Explain it to someone. Fix the gap you find.</li>
+            <li><strong>Day 7</strong> Test yourself. Choose the next small result.</li>
+          </ol>
+          <div class="prose">
+            <p>
+              A plan without a time slot is easy to skip, so put each day in your calendar. In <strong>prodwok</strong>
+              you can plan the week in Calendar, start a Pomodoro for each session and keep your recall pages in Notes.
+              It works offline and your data stays on your device.
+            </p>
+          </div>
+          <img class="wide shot only-light" src="../assets/screenshots/light/calendar-1024.webp" alt="The prodwok calendar with a plan and tasks for the day" width="1024" height="632" loading="lazy" decoding="async" />
+          <img class="wide shot only-dark" src="../assets/screenshots/dark/calendar-1024.webp" alt="The prodwok calendar with a plan and tasks for the day" width="1024" height="632" loading="lazy" decoding="async" />
+        </section>
+
+        <section class="full">
+          <div class="prose">
+            <h2>The short version</h2>
+            <p>
+              Aim for one small result. Read the documentation for the words, the shape and the first example. Watch one
+              video with one question in mind. Then close both and do it: copy it once, change one thing, rebuild it from
+              a blank page. Test your memory on different days, and explain it to someone to find what is missing.
+            </p>
+            <p>Then pick the next small result, and start again.</p>
+          </div>
+        </section>
+
+        <div class="post-cta">
+          <span class="post-meta">Pick your small result and read for 20 minutes today.</span>
+          <a href="../index.html#download" class="btn btn-primary">Download prodwok</a>
+        </div>
+        <p class="post-meta">Photos: StockSnap (CC0).</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-row">
+            <img src="../assets/images/logo-mark.webp" alt="prodwok icon" width="20" height="20" class="brand-mark" style="width: 20px; height: 20px;" loading="lazy" decoding="async" />
+            <strong>prodwok</strong>
+          </div>
+          <p>Offline desktop productivity app. Your data stays on your device.</p>
+        </div>
+        <nav class="footer-links footer-col" aria-label="Product">
+          <h2 class="footer-heading">Product</h2>
+          <a href="../index.html#workspace">Workspace</a>
+          <a href="../index.html#tools">Tools</a>
+          <a href="../index.html#download">Download</a>
+          <a href="../index.html#faq">FAQ</a>
+          <a href="https://prodwok-learning-lab.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Learning Lab (Beta), free browser labs for Linux, Git, Python and more (opens in a new tab)">Learning Lab (Beta)</a>
+        </nav>
+        <nav class="footer-links footer-col" aria-label="Resources">
+          <h2 class="footer-heading">Resources</h2>
+          <a href="../blog.html">Blog</a>
+          <a href="../index.html#support">Donate</a>
+          <a href="https://forms.gle/fKiSjgouzwykudPN8" target="_blank" rel="noopener noreferrer" aria-label="Help &amp; feedback (opens in a new tab)">Help &amp; feedback</a>
+          <a href="mailto:prodwok.support@gmail.com">Contact</a>
+          <a href="../privacy.html">Privacy Policy</a>
+        </nav>
+        <nav class="footer-links footer-col" aria-label="Follow prodwok">
+          <h2 class="footer-heading">Follow</h2>
+          <a href="https://instagram.com/getprodwok" target="_blank" rel="noopener noreferrer" aria-label="Instagram (@getprodwok)"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg><span>Instagram</span></a>
+          <a href="https://youtube.com/@prodwok" target="_blank" rel="noopener noreferrer" aria-label="YouTube (@prodwok)"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" /></svg><span>YouTube</span></a>
+          <a href="https://x.com/getprodwok" target="_blank" rel="noopener noreferrer" aria-label="X (@getprodwok)"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg><span>X</span></a>
+          <a href="https://www.threads.com/@getprodwok" target="_blank" rel="noopener noreferrer" aria-label="Threads (@getprodwok)"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z" /></svg><span>Threads</span></a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 prodwok. Made by Shayan Saha.</span>
+        <a href="mailto:prodwok.support@gmail.com">prodwok.support@gmail.com</a>
+      </div>
+    </footer>
+
+    <script src="../assets/js/app.js" defer></script>
+    <script src="../assets/js/newyear.js" defer></script>
+  </body>
+</html>
