@@ -78,21 +78,60 @@
   opacity: 0;
 }
 
-/* The sun sets as the moon rises */
+/* The sun sets as the moon rises. The moon is a NASA photo (LRO) */
 .scene > .orb {
   position: absolute;
   z-index: 0;
   top: 9%;
   right: 9%;
-  width: clamp(2rem, 4.5vw, 3.75rem);
+  width: clamp(2.5rem, 6vw, 5.5rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #ffd67d;
+  background: radial-gradient(closest-side, #fff 55%, #fff8dc 80%, #ffe9a6);
+  box-shadow: 0 0 0.6rem 0.2rem #fff6d6, 0 0 2rem 0.6rem rgb(255 222 140 / 0.8);
   transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
 }
 
 .scene > .moon {
-  background: #e8eaee;
+  background: url(../images/moon.webp) center / cover;
+  box-shadow: 0 0 2.5rem rgb(215 225 245 / 0.18);
+}
+
+/* Sunlight: a halo that breathes and rays that slowly turn */
+.sun::before,
+.sun::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.sun::before {
+  inset: -170%;
+  background: radial-gradient(closest-side, #fff 20%, rgb(255 250 230 / 0.85) 28%, rgb(255 240 195 / 0.5) 42%, rgb(255 244 215 / 0.22) 65%, transparent);
+  animation: sun-breathe 4s ease-in-out infinite alternate;
+}
+
+.sun::after {
+  inset: -240%;
+  background: conic-gradient(transparent, #fff 9deg, transparent 21deg 38deg, #fffaf0 44deg, transparent 52deg 71deg, #fff 84deg, transparent 99deg 118deg, #fffaf0 123deg, transparent 131deg 149deg, #fff 163deg, transparent 176deg 201deg, #fffaf0 207deg, transparent 214deg 228deg, #fff 243deg, transparent 257deg 279deg, #fffaf0 285deg, transparent 294deg 311deg, #fff 325deg, transparent 338deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 15%, rgb(0 0 0 / 0.75) 24%, rgb(0 0 0 / 0.3) 50%, transparent 92%);
+  mask: radial-gradient(closest-side, transparent 15%, rgb(0 0 0 / 0.75) 24%, rgb(0 0 0 / 0.3) 50%, transparent 92%);
+  filter: blur(3px);
+  animation: sun-turn 80s linear infinite;
+}
+
+@keyframes sun-breathe {
+  from { transform: scale(0.85); opacity: 0.65; }
+  to { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes sun-turn {
+  to { transform: rotate(1turn); }
+}
+
+.dark .sun::before,
+.dark .sun::after {
+  animation-play-state: paused;
 }
 
 .dark .scene > .sun,
@@ -218,13 +257,14 @@
   .scene > .orb {
     top: 1rem;
     right: 1rem;
-    width: 1.75rem;
+    width: 2.25rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .win.today, .dark .win.party { animation: none; }
   .win, .tower, .scene::before, .scene > .orb { transition: none; }
+  .sun::before, .sun::after { animation: none; }
   :where(body, .site-header, .site-footer, .section, .card, .scene, .city-note) { transition: none; }
 }
 
