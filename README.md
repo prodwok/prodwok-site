@@ -21,6 +21,14 @@ Entries before 2026-12-25 use the older paths (`styles.css`, `app.js` and `asset
 
 ---
 
+## 2026-12-28
+
+### Release 1.2.1
+- **Downloads:** Windows, macOS and Linux links, file names, version labels and the Windows file size now point to `v1.2.1`.
+- **Checksum:** Updated the SHA-256 of `prodwok-setup.exe`.
+
+---
+
 ## 2026-12-26
 
 ### New Year Theme

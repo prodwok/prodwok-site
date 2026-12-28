@@ -85,11 +85,11 @@
       badge: 'macOS · Apple Silicon & Intel',
       title: 'Installing prodwok on macOS',
       video: 'https://www.youtube.com/watch?v=mv8kQTsHGgU&t=104s',
-      url: 'https://github.com/shayansaha85/prodwok-codebase/releases/download/v1.0.0/prodwok-1.0.0-mac.zip',
+      url: 'https://github.com/shayansaha85/prodwok-codebase/releases/download/v1.2.1/prodwok-1.2.1-mac.zip',
       steps: [
         {
           label: 'Unzip the downloaded archive and open Terminal inside the folder:',
-          cmd: 'unzip prodwok-1.0.0-mac.zip && cd prodwok-mac',
+          cmd: 'unzip prodwok-1.2.1-mac.zip && cd prodwok-mac',
         },
         {
           label: 'Option A — Install once as a background service (auto-starts on login), then open http://127.0.0.1:47291/ anytime:',
@@ -109,11 +109,11 @@
       badge: 'Linux · x64 & ARM64',
       title: 'Installing prodwok on Linux',
       video: 'https://www.youtube.com/watch?v=mv8kQTsHGgU&t=174s',
-      url: 'https://github.com/shayansaha85/prodwok-codebase/releases/download/v1.0.0/prodwok-1.0.0-linux.zip',
+      url: 'https://github.com/shayansaha85/prodwok-codebase/releases/download/v1.2.1/prodwok-1.2.1-linux.zip',
       steps: [
         {
           label: 'Unzip the downloaded archive and open Terminal inside the folder:',
-          cmd: 'unzip prodwok-1.0.0-linux.zip && cd prodwok-linux',
+          cmd: 'unzip prodwok-1.2.1-linux.zip && cd prodwok-linux',
         },
         {
           label: 'Option A — Install once as a systemd service, then open http://127.0.0.1:47291/ anytime:',
