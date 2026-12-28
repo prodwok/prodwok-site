@@ -26,6 +26,7 @@ Entries before 2026-12-25 use the older paths (`styles.css`, `app.js` and `asset
 ### Release 1.2.1
 - **Downloads:** Windows, macOS and Linux links, file names, version labels and the Windows file size now point to `v1.2.1`.
 - **Checksum:** Updated the SHA-256 of `prodwok-setup.exe`.
+- **New home (2026-12-29):** The repos moved to the `prodwok` organization. All download links, including macOS and Linux, now point to the public `prodwok/prodwok-site` release.
 
 ---
 
