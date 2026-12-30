@@ -31,6 +31,9 @@ Entries before 2026-12-25 use the older paths (`styles.css`, `app.js` and `asset
 ### Hero
 - **One download button:** Removed the Microsoft Store button from the hero. `Download prodwok` scrolls to `#download`, which has the Store link, the Windows installer, macOS and Linux.
 
+### Support links
+- **Label:** Renamed "Donate" to "Support" in the header, menu and footer on every page.
+
 ### Download section
 - **One panel, three rows:** Replaced the three download cards (`.os-grid`, `.os-card`) with a single panel (`.os-list`). Each row has the system, its details and links, and the download button.
 
