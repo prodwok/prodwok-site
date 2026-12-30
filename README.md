@@ -28,6 +28,12 @@ Entries before 2026-12-25 use the older paths (`styles.css`, `app.js` and `asset
 - **Download dialog:** The ad opens `#purrr-modal`, which asks before downloading the `v1.0.0` zip from the `prodwok/purrr` release.
 - **Footer link:** Added Purrr to the Product links on every page. It opens the same dialog, through `index.html#purrr` from other pages.
 
+### Hero
+- **One download button:** Removed the Microsoft Store button from the hero. `Download prodwok` scrolls to `#download`, which has the Store link, the Windows installer, macOS and Linux.
+
+### Download section
+- **One panel, three rows:** Replaced the three download cards (`.os-grid`, `.os-card`) with a single panel (`.os-list`). Each row has the system, its details and links, and the download button.
+
 ---
 
 ## 2026-12-28
