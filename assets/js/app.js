@@ -85,7 +85,7 @@
       badge: 'macOS · Apple Silicon & Intel',
       title: 'Installing prodwok on macOS',
       video: 'https://www.youtube.com/watch?v=mv8kQTsHGgU&t=104s',
-      url: 'https://github.com/prodwok/prodwok-codebase/releases/download/v1.2.1/prodwok-1.2.1-mac.zip',
+      url: 'https://github.com/prodwok/prodwok-site/releases/download/v1.2.1/prodwok-1.2.1-mac.zip',
       steps: [
         {
           label: 'Unzip the downloaded archive and open Terminal inside the folder:',
@@ -109,7 +109,7 @@
       badge: 'Linux · x64 & ARM64',
       title: 'Installing prodwok on Linux',
       video: 'https://www.youtube.com/watch?v=mv8kQTsHGgU&t=174s',
-      url: 'https://github.com/prodwok/prodwok-codebase/releases/download/v1.2.1/prodwok-1.2.1-linux.zip',
+      url: 'https://github.com/prodwok/prodwok-site/releases/download/v1.2.1/prodwok-1.2.1-linux.zip',
       steps: [
         {
           label: 'Unzip the downloaded archive and open Terminal inside the folder:',

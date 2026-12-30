@@ -11,7 +11,7 @@ index.html, blog.html, privacy.html, 404.html   pages (their location is their p
 blog/                                           blog posts
 assets/css/                                     styles.css, newyear.css
 assets/js/                                      app.js, newyear.js, game.js
-assets/images/                                  logos, wordmark, share banner, support QR
+assets/images/                                  logos, wordmark, share banner
 assets/screenshots/{light,dark}/                app screenshots
 assets/fonts/                                   self-hosted fonts
 CNAME, robots.txt, sitemap.xml, site.webmanifest   must stay at the root
@@ -32,6 +32,7 @@ Entries before 2026-12-25 use the older paths (`styles.css`, `app.js` and `asset
 - **One download button:** Removed the Microsoft Store button from the hero. `Download prodwok` scrolls to `#download`, which has the Store link, the Windows installer, macOS and Linux.
 
 ### Support links
+- **QR code removed:** The support section and popup now offer only the Razorpay link. Deleted `assets/images/support-qr.webp`.
 - **Label:** Renamed "Donate" to "Support" in the header, menu and footer on every page.
 
 ### Download section

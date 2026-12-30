@@ -756,20 +756,6 @@
       .support-panel .action-row {
         justify-content: center;
       }
-      .qr-frame {
-        background: #ffffff;
-        border: 1px solid hsl(var(--border));
-        border-radius: 0.85rem;
-        padding: 0.6rem;
-        flex-shrink: 0;
-      }
-      .qr-frame img {
-        display: block;
-        width: 9.75rem;
-        height: 9.75rem;
-        object-fit: contain;
-        border-radius: 0.4rem;
-      }
       .text-link {
         text-decoration: underline;
         text-underline-offset: 3px;
@@ -2401,7 +2387,7 @@ input, textarea, select, [contenteditable]:not([contenteditable="false"]) { care
                 </div>
               </div>
               <div class="os-get">
-                <a href="https://github.com/prodwok/prodwok-codebase/releases/download/v1.2.1/prodwok-1.2.1-mac.zip" download="prodwok-1.2.1-mac.zip" data-open-unix="mac" class="btn btn-primary">Download for macOS</a>
+                <a href="https://github.com/prodwok/prodwok-site/releases/download/v1.2.1/prodwok-1.2.1-mac.zip" download="prodwok-1.2.1-mac.zip" data-open-unix="mac" class="btn btn-primary">Download for macOS</a>
                 <p>.zip · v1.2.1</p>
               </div>
             </article>
@@ -2421,7 +2407,7 @@ input, textarea, select, [contenteditable]:not([contenteditable="false"]) { care
                 </div>
               </div>
               <div class="os-get">
-                <a href="https://github.com/prodwok/prodwok-codebase/releases/download/v1.2.1/prodwok-1.2.1-linux.zip" download="prodwok-1.2.1-linux.zip" data-open-unix="linux" class="btn btn-primary">Download for Linux</a>
+                <a href="https://github.com/prodwok/prodwok-site/releases/download/v1.2.1/prodwok-1.2.1-linux.zip" download="prodwok-1.2.1-linux.zip" data-open-unix="linux" class="btn btn-primary">Download for Linux</a>
                 <p>.zip · v1.2.1</p>
               </div>
             </article>
@@ -2440,7 +2426,7 @@ input, textarea, select, [contenteditable]:not([contenteditable="false"]) { care
             <div class="checksum-bar">
               <span class="checksum-label">Windows Offline SHA-256</span>
               <code id="installer-sha256" class="mono checksum-value"
-                >62DD82EC237809E0E372AB0525DDEA82E954D57A1985B544EF5E95521458C027</code
+                >308B1D3F86AA41B6DF460AE2EA9EB366BF86F09498532DA982575476A07C546B</code
               >
               <button
                 type="button"
@@ -2454,16 +2440,6 @@ input, textarea, select, [contenteditable]:not([contenteditable="false"]) { care
           </div>
 
           <div id="support" class="card panel-card support-panel">
-            <div class="qr-frame">
-              <img
-                src="assets/images/support-qr.webp"
-                alt="Scan QR code with Google Pay or UPI to support the developer"
-                width="156"
-                height="156"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
             <div class="support-copy">
               <span class="badge">
                 <svg
@@ -2482,9 +2458,9 @@ input, textarea, select, [contenteditable]:not([contenteditable="false"]) { care
               </span>
               <h2 style="font-size: 1.35rem">Thank you for using prodwok!</h2>
               <p class="muted-copy">
-                If prodwok helps you stay focused and organized, scan the QR
-                code with Google Pay / UPI or support online via Razorpay
-                (cards, UPI, and international payments).
+                If prodwok helps you stay focused and organized, you can
+                support it online via Razorpay (cards, UPI, and international
+                payments).
               </p>
               <div class="action-row">
                 <a
@@ -2708,17 +2684,6 @@ input, textarea, select, [contenteditable]:not([contenteditable="false"]) { care
         >
           Support the Developer
         </h3>
-        <div class="qr-frame">
-          <img
-            src="assets/images/support-qr.webp"
-            alt="Scan QR code with Google Pay or UPI to support the developer"
-            width="216"
-            height="216"
-            style="width: 13.5rem; height: 13.5rem"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
         <div style="display: flex; flex-direction: column; gap: 0.4rem">
           <p
             style="
@@ -2745,8 +2710,8 @@ input, textarea, select, [contenteditable]:not([contenteditable="false"]) { care
             <span>Thank you for using prodwok!</span>
           </p>
           <p class="muted-small" style="line-height: 1.55">
-            Scan this QR code with Google Pay / UPI or support online via
-            Razorpay (cards, UPI, and international payments).
+            If prodwok helps you stay focused and organized, you can support
+            it online via Razorpay (cards, UPI, and international payments).
           </p>
           <a
             href="https://razorpay.me/@prodwok"
@@ -2830,7 +2795,7 @@ input, textarea, select, [contenteditable]:not([contenteditable="false"]) { care
         <div class="checksum-bar">
           <span class="checksum-label">SHA-256</span>
           <code class="mono checksum-value"
-            >62DD82EC237809E0E372AB0525DDEA82E954D57A1985B544EF5E95521458C027</code
+            >308B1D3F86AA41B6DF460AE2EA9EB366BF86F09498532DA982575476A07C546B</code
           >
           <button
             type="button"

@@ -739,22 +739,6 @@ code, kbd, .mono {
   justify-content: center;
 }
 
-.qr-frame {
-  background: #ffffff;
-  border: 1px solid hsl(var(--border));
-  border-radius: 0.85rem;
-  padding: 0.6rem;
-  flex-shrink: 0;
-}
-
-.qr-frame img {
-  display: block;
-  width: 9.75rem;
-  height: 9.75rem;
-  object-fit: contain;
-  border-radius: 0.4rem;
-}
-
 .text-link {
   text-decoration: underline;
   text-underline-offset: 3px;
