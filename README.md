@@ -21,6 +21,15 @@ Entries before 2026-12-25 use the older paths (`styles.css`, `app.js` and `asset
 
 ---
 
+## 2026-12-30
+
+### Purrr
+- **Hero ad:** Added a small ad (`.hero-ad`) for Purrr, the desktop cat for Windows, under the hero buttons.
+- **Download dialog:** The ad opens `#purrr-modal`, which asks before downloading the `v1.0.0` zip from the `prodwok/purrr` release.
+- **Footer link:** Added Purrr to the Product links on every page. It opens the same dialog, through `index.html#purrr` from other pages.
+
+---
+
 ## 2026-12-28
 
 ### Release 1.2.1

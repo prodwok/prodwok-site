@@ -1590,6 +1590,11 @@
 .footer-bottom a:hover{color:hsl(var(--foreground))}
 @media (min-width:820px){.footer-grid{grid-template-columns:1.6fr repeat(3,minmax(0,1fr))}.footer-brand{grid-column:auto}}
 
+.hero-ad{display:flex;align-items:center;gap:0.8rem;max-width:100%;margin-top:0.5rem;padding:0.6rem 0.9rem 0.6rem 0.6rem;text-align:left;font-size:0.8rem;line-height:1.35;color:hsl(var(--muted-foreground));transition:border-color 140ms}
+.hero-ad:hover{border-color:hsl(var(--foreground) / 0.35)}
+.hero-ad img{flex:none;border-radius:0.6rem}
+.hero-ad strong{display:block;font-size:0.9rem;color:hsl(var(--foreground))}
+
 .theme-icon-moon,.dark .theme-icon-sun{display:none}
 .dark .theme-icon-moon{display:block}
 
@@ -1931,6 +1936,10 @@ input, textarea, select, [contenteditable]:not([contenteditable="false"]) { care
             <span aria-hidden="true">·</span>
             <span>No account required</span>
           </div>
+          <a href="#purrr" class="card hero-ad">
+            <img src="assets/images/purrr.webp" alt="" width="48" height="48" decoding="async" />
+            <span><strong>Meet Purrr, your desktop cat</strong> It watches your mouse. Free for Windows.</span>
+          </a>
         </div>
 
         <!-- One window per day of the year, drawn by newyear.js -->
@@ -2833,6 +2842,7 @@ input, textarea, select, [contenteditable]:not([contenteditable="false"]) { care
           <a href="#faq">FAQ</a>
           <a href="#play">Play</a>
           <a href="https://sizefoto.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="sizefoto, resize photos to any KB limit (opens in a new tab)">sizefoto</a>
+          <a href="#purrr" aria-label="Purrr, a cat for your Windows desktop">Purrr</a>
           <a href="https://prodwok-learning-lab.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Learning Lab (Beta), free browser labs for Linux, Git, Python and more (opens in a new tab)">Learning Lab (Beta)</a>
         </nav>
         <nav class="footer-links footer-col" aria-label="Resources">
@@ -3075,6 +3085,40 @@ input, textarea, select, [contenteditable]:not([contenteditable="false"]) { care
           <button type="button" class="btn btn-primary" data-close-modal>
             Got it
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Purrr Download Modal -->
+    <div
+      id="purrr-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="purrr-modal-title"
+      hidden
+    >
+      <div class="card modal-dialog">
+        <img src="assets/images/purrr.webp" alt="" width="88" height="88" loading="lazy" decoding="async" />
+        <h3 id="purrr-modal-title" style="font-size: 1.1rem; font-weight: 600">
+          Want to download Purrr?
+        </h3>
+        <p class="muted-small" style="line-height: 1.55">
+          A black cat that sits behind your desktop icons and follows your
+          mouse with its eyes. Free for Windows.
+        </p>
+        <div class="action-row" style="justify-content: center">
+          <button type="button" class="btn btn-outline" data-close-modal>
+            Not now
+          </button>
+          <a
+            id="purrr-download"
+            href="https://github.com/prodwok/purrr/releases/download/v1.0.0/purrr.zip"
+            download="purrr.zip"
+            class="btn btn-primary"
+            data-close-modal
+            >Download</a
+          >
         </div>
       </div>
     </div>

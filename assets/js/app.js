@@ -218,11 +218,26 @@
     });
   });
 
+  // Purrr: the hero ad and footer links ask before downloading. Other pages link to index.html#purrr.
+  const purrrModal = document.getElementById('purrr-modal');
+  const purrrDownload = document.getElementById('purrr-download');
+  document.querySelectorAll('a[href="#purrr"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(purrrModal, purrrDownload, link);
+    });
+  });
+  if (location.hash === '#purrr') {
+    openModal(purrrModal, purrrDownload);
+    // Drop the hash so a refresh does not open the dialog again.
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+
   closeModalBtn?.addEventListener('click', closeActiveModal);
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
     btn.addEventListener('click', closeActiveModal);
   });
-  [supportModal, downloadModal, unixModal].forEach((modal) => {
+  [supportModal, downloadModal, unixModal, purrrModal].forEach((modal) => {
     modal?.addEventListener('click', (e) => {
       if (e.target === modal) closeActiveModal();
     });

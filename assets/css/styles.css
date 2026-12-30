@@ -1676,6 +1676,11 @@ kbd {
 .footer-bottom a:hover{color:hsl(var(--foreground))}
 @media (min-width:820px){.footer-grid{grid-template-columns:1.6fr repeat(3,minmax(0,1fr))}.footer-brand{grid-column:auto}}
 
+.hero-ad{display:flex;align-items:center;gap:0.8rem;max-width:100%;margin-top:0.5rem;padding:0.6rem 0.9rem 0.6rem 0.6rem;text-align:left;font-size:0.8rem;line-height:1.35;color:hsl(var(--muted-foreground));transition:border-color 140ms}
+.hero-ad:hover{border-color:hsl(var(--foreground) / 0.35)}
+.hero-ad img{flex:none;border-radius:0.6rem}
+.hero-ad strong{display:block;font-size:0.9rem;color:hsl(var(--foreground))}
+
 .theme-icon-moon,.dark .theme-icon-sun{display:none}
 .dark .theme-icon-moon{display:block}
 
