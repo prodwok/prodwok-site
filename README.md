@@ -23,6 +23,10 @@ Entries before 2026-12-25 use the older paths (`styles.css`, `app.js` and `asset
 
 ## 2026-12-31
 
+### Release 1.3.0
+- **Downloads:** Windows, macOS and Linux links and file names now point to the `1.3.0` release (this tag has no `v`).
+- **Checksum:** Updated the SHA-256 of `prodwok-setup.exe`.
+
 ### Release 1.2.0
 - **Downloads:** Windows, macOS and Linux links and file names now point to the `v1.2.0` release in `prodwok/prodwok-site`. Updated the Windows file size.
 - **Checksum:** Updated the SHA-256 of `prodwok-setup.exe`.
