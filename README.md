@@ -270,7 +270,7 @@ A black cat that sits behind your desktop icons and follows your mouse with its 
 
 ### Follow
 
-[Instagram](https://instagram.com/getprodwok) · [YouTube](https://youtube.com/@prodwok) · [X](https://x.com/getprodwok) · [Threads](https://www.threads.com/@getprodwok)
+[Instagram](https://instagram.com/getprodwok) · [YouTube](https://youtube.com/@prodwok) · [X](https://x.com/getprodwok) · [Threads](https://www.threads.com/@getprodwok) · [Bluesky](https://bsky.app/profile/prodwok.bsky.social)
 
 ## Blog
 

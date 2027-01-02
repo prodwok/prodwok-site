@@ -11,6 +11,7 @@ Entries before 2026-12-25 use the older paths (`styles.css`, `app.js` and `asset
 ## 2027-01-02
 
 - **New Year theme removed:** The site is back to its regular look.
+- **Bluesky:** Added the Bluesky link to the header, menu and footer on every page, and to the structured data.
 - **README:** Now holds the website's text in Markdown. This changelog moved here from `README.md`.
 
 ---
